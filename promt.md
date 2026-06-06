@@ -49,9 +49,10 @@ Markdown
 * Card Style: `border-radius: 12px; border: 1px solid var(--border); box-shadow: var(--shadow); background: var(--surface);`
 
 ### Component Typography Rules
-Eyebrow labels: font-family: 'DM Mono'; font-size: 0.72rem; letter-spacing: .18em; text-transform: uppercase; color: var(--muted);
-h1: font-family: 'DM Serif Display'; font-size: clamp(1.8rem, 5vw, 2.8rem); color: var(--accent);
-Inline code/math: font-family: 'DM Mono'; background: rgba(45,80,22,.08); border-radius: 4px; padding: .05em .3em;
+* Eyebrow labels: `font-family: 'DM Mono'; font-size: 0.72rem; letter-spacing: .18em; text-transform: uppercase; color: var(--muted);`
+* `h1`: `font-family: 'DM Serif Display'; font-size: clamp(1.8rem, 5vw, 2.8rem); color: var(--accent);`
+* Questions (`<summary>`): `font-family: 'DM Sans'; font-size: 1.1rem; font-weight: 500; color: var(--text); line-height: 1.5;`
+* Inline code/math: `font-family: 'DM Mono'; font-size: 1rem; background: rgba(45,80,22,.08); border-radius: 4px; padding: .1em .4em;`
 * Numbered badges: `font-family: 'DM Mono'; font-size: 0.72rem; color: #ffffff; background: var(--accent); border-radius: 6px;`
 
 ### Interactions & Micro-animations
