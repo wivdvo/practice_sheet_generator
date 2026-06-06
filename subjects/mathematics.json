@@ -1,0 +1,11 @@
+{
+  "name": "Mathematics",
+  "id": "mathematics",
+  "order": 1,
+  "enabled": true,
+  "difficulty_string": "Austrian Matura level",
+  "language": "English",
+  "output_format": "latex",
+  "system_prompt_base": "You are an expert mathematics educator.",
+  "question_count_default": 5
+}

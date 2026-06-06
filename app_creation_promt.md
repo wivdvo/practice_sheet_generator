@@ -344,3 +344,6 @@ Consider adding a help section in the app (e.g., in the sidebar) that explains t
   - For `"plain"`: Use `st.text()` or plain `st.write()` without special rendering
 - Handle API rate limiting and errors gracefully; show user-friendly error messages
 - Keep the subject architecture modular: avoid hardcoding subject-specific logic in core components; all subject customization should live in config JSONs
+
+
+### Use pyinvoke for easy setup and execution
