@@ -2,35 +2,37 @@
 
 An interactive Streamlit application for generating practice questionnaires using the DeepSeek API. Features an extensible subject system, persistent session management, and AI-assisted learning conversations.
 
-## Setup
+## Quick Start
 
-### 1. Install Dependencies
-
-```bash
-pip install -r requirements.txt
-```
-
-### 2. Configure API Key
-
-Copy `.env.example` to `.env` and add your DeepSeek API key:
+### Option 1: Using Invoke (Recommended)
 
 ```bash
+# First time setup
+invoke setup
+
+# Then configure your API key
 cp .env.example .env
+# Edit .env and add your DEEPSEEK_API_KEY
+
+# Run the app
+invoke run
 ```
 
-Edit `.env` and add your API key:
-```
-DEEPSEEK_API_KEY=your_actual_api_key
-```
-
-Alternatively, set the environment variable directly:
-```bash
-export DEEPSEEK_API_KEY=your_actual_api_key
-```
-
-### 3. Run the Application
+### Option 2: Manual Setup
 
 ```bash
+# Create and activate virtual environment
+python3 -m venv .venv
+source .venv/bin/activate  # On Windows: .venv\Scripts\activate
+
+# Install dependencies
+pip install -r requirements.txt
+
+# Configure API key
+cp .env.example .env
+# Edit .env and add your DEEPSEEK_API_KEY
+
+# Run the app
 streamlit run app.py
 ```
 

@@ -1,42 +1,51 @@
 # Setup Guide
 
-## Quick Start
-
-### Step 1: Install Dependencies
+## Quick Start with Invoke (Recommended)
 
 ```bash
-pip install -r requirements.txt
-```
+# One-time setup (creates venv and installs dependencies)
+invoke setup
 
-### Step 2: Get DeepSeek API Key
-
-1. Sign up at [DeepSeek](https://www.deepseek.com/)
-2. Generate an API key from your account dashboard
-3. Copy the key
-
-### Step 3: Configure API Key
-
-**Option A: Environment Variable**
-```bash
-export DEEPSEEK_API_KEY=your_api_key_here
-streamlit run app.py
-```
-
-**Option B: .env File**
-```bash
-# Copy the example file
+# Configure your API key
 cp .env.example .env
+# Edit .env file and add your DEEPSEEK_API_KEY
 
-# Edit .env and add your key
-DEEPSEEK_API_KEY=your_api_key_here
+# Run the app
+invoke run
+```
+
+That's it! The app will open in your browser at `http://localhost:8501`
+
+## Manual Setup
+
+If you prefer not to use invoke:
+
+```bash
+# Create virtual environment
+python3 -m venv .venv
+
+# Activate it
+source .venv/bin/activate  # On Windows: .venv\Scripts\activate
+
+# Install dependencies
+pip install -r requirements.txt
+
+# Configure API key
+cp .env.example .env
+# Edit .env and add your DEEPSEEK_API_KEY
 
 # Run the app
 streamlit run app.py
 ```
 
-### Step 4: Access the App
+## Getting Your DeepSeek API Key
 
-Open your browser to `http://localhost:8501`
+1. Sign up at [DeepSeek](https://www.deepseek.com/)
+2. Generate an API key from your account dashboard
+3. Add it to your `.env` file:
+   ```
+   DEEPSEEK_API_KEY=your_actual_key_here
+   ```
 
 ---
 

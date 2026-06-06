@@ -20,72 +20,17 @@ st.set_page_config(
 def apply_custom_css():
     st.markdown("""
     <style>
-    :root {
-        --bg: #f5f3ef;
-        --surface: #ffffff;
-        --accent: #2d5016;
-        --accent-light: #edf3e8;
-        --answer-bg: #f0f7eb;
-        --text: #1a1a1a;
-        --text-muted: #6b6560;
-        --border: #e2ddd6;
-    }
-
     * {
         font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
     }
 
     h1, h2, h3 {
         font-family: 'DM Serif Display', serif;
-        color: var(--accent);
-    }
-
-    .stApp {
-        background: var(--bg);
-    }
-
-    .question-card {
-        background: var(--surface);
-        border: 1px solid var(--border);
-        border-radius: 12px;
-        padding: 1.5rem;
-        margin-bottom: 1rem;
-        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
-    }
-
-    .answer-section {
-        background: var(--answer-bg);
-        border: 1px solid var(--border);
-        border-radius: 8px;
-        padding: 1rem;
-        margin-top: 0.75rem;
-    }
-
-    .difficulty-badge {
-        background: var(--accent-light);
-        color: var(--accent);
-        padding: 0.5rem 1rem;
-        border-radius: 8px;
-        font-size: 0.9rem;
-        margin: 0.5rem 0;
-        display: inline-block;
-    }
-
-    .session-item {
-        background: var(--surface);
-        border: 1px solid var(--border);
-        border-radius: 8px;
-        padding: 0.75rem;
-        margin-bottom: 0.5rem;
-        cursor: pointer;
-    }
-
-    .session-item:hover {
-        background: var(--accent-light);
+        color: #2d5016;
     }
 
     .stButton > button {
-        background: var(--accent);
+        background: #2d5016;
         color: white;
         border-radius: 8px;
     }
@@ -195,9 +140,9 @@ def render_session_view(session):
 
     st.write("---")
 
-    # Display difficulty string
-    st.markdown(f"<div class='difficulty-badge'>Difficulty: {subject['difficulty_string']}</div>",
-                unsafe_allow_html=True)
+    # Display difficulty
+    difficulty = session.get("difficulty", subject.get("difficulty_string", "Standard level"))
+    st.write(f"**Difficulty:** {difficulty}")
 
     # Render all questions
     for idx, question in enumerate(session["questions"], 1):
@@ -222,10 +167,11 @@ def render_session_view(session):
                     if modifier:
                         prompt += f"\n\nAdditional criteria: {modifier}"
 
+                    session_difficulty = session.get("difficulty", subject.get("difficulty_string", "Standard level"))
                     result = generate_questions(
                         subject=session["subject"],
                         topic=prompt,
-                        difficulty=subject["difficulty_string"],
+                        difficulty=session_difficulty,
                         language=session.get("language", subject.get("language", "English")),
                         output_format=subject.get("output_format", "latex"),
                         system_prompt_base=subject["system_prompt_base"],
@@ -268,11 +214,15 @@ def render_main_view():
             key="subject_selector"
         )
 
-        # Display difficulty string
+        # Difficulty level (editable)
         subject = subjects.get(subject_id)
-        if subject:
-            st.markdown(f"<div class='difficulty-badge'>Difficulty: {subject['difficulty_string']}</div>",
-                        unsafe_allow_html=True)
+        default_difficulty = subject.get("difficulty_string", "Standard level") if subject else "Standard level"
+        difficulty = st.text_input(
+            "Difficulty Level",
+            value=default_difficulty,
+            placeholder="e.g., Austrian Matura level, Advanced level, Beginner level",
+            key="difficulty_input"
+        )
 
         # Prompt input
         prompt = st.text_area(
@@ -331,7 +281,7 @@ def render_main_view():
                         result = generate_questions(
                             subject=subject_id,
                             topic=prompt,
-                            difficulty=subject["difficulty_string"],
+                            difficulty=difficulty,
                             language=language,
                             output_format=subject.get("output_format", "latex"),
                             system_prompt_base=subject["system_prompt_base"],
@@ -348,7 +298,8 @@ def render_main_view():
                         session_id = save_session(
                             subject=subject_id,
                             topic=prompt.split('\n')[0][:100],  # Use first line as topic
-                            questions=result.get("questions", [])
+                            questions=result.get("questions", []),
+                            difficulty=difficulty
                         )
 
                         # Load and display the session
@@ -375,24 +326,6 @@ with st.sidebar:
                 st.rerun()
     else:
         st.write("No sessions yet. Generate one to get started!")
-
-    st.write("---")
-    st.write("**How to add subjects:**")
-    st.code(
-        """Create ./config/subjects/name.json with:
-{
-  "name": "Subject Name",
-  "id": "subject_id",
-  "order": 2,
-  "enabled": true,
-  "difficulty_string": "Description",
-  "language": "English",
-  "output_format": "latex",
-  "system_prompt_base": "...",
-  "question_count_default": 5
-}""",
-        language="json"
-    )
 
 # Main content area
 if st.session_state.current_session:

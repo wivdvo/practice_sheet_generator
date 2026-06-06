@@ -15,7 +15,8 @@ def save_session(
     subject: str,
     topic: str,
     questions: List[Dict],
-    session_id: Optional[str] = None
+    session_id: Optional[str] = None,
+    difficulty: Optional[str] = None
 ) -> str:
     """Save a questionnaire session. Returns the session_id."""
     ensure_sessions_dir()
@@ -27,6 +28,7 @@ def save_session(
         "session_id": session_id,
         "subject": subject,
         "topic": topic,
+        "difficulty": difficulty,
         "created_at": datetime.now().isoformat(),
         "questions": questions
     }
