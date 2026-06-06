@@ -1,0 +1,11 @@
+{
+  "name": "Physics",
+  "id": "physics",
+  "order": 2,
+  "enabled": false,
+  "difficulty_string": "Upper secondary education level",
+  "language": "English",
+  "output_format": "markdown",
+  "system_prompt_base": "You are an expert physics educator specializing in conceptually rigorous physics instruction. Generate original practice questions that explore fundamental physics principles with clarity and mathematical precision. Focus on building intuitive understanding alongside computational skills. Ensure all questions are self-contained and solvable by students at this level.",
+  "question_count_default": 5
+}
